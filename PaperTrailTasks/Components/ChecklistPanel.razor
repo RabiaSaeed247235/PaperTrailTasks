@@ -1,0 +1,78 @@
+<section class="notebook">
+    <div class="add-panel">
+        <h2>Add a task</h2>
+        <p>What would you like to complete?</p>
+
+        <form @onsubmit="SaveTask" @onsubmit:preventDefault="true">
+            <label for="taskBox">Task name</label>
+            <input id="taskBox"
+                   type="text"
+                   placeholder="Type your task here..."
+                   autocomplete="off"
+                   @bind="taskToAdd"
+                   @bind:event="oninput" />
+
+            <button class="save" type="submit" disabled="@string.IsNullOrWhiteSpace(taskToAdd)">
+                Add to List
+            </button>
+        </form>
+    </div>
+
+    <div class="paper">
+        <div class="paper-header">
+            <div>
+                <p class="small-heading">MY CHECKLIST</p>
+                <h2>Tasks</h2>
+            </div>
+
+            <button class="clear"
+                    type="button"
+                    @onclick="RemoveEverything"
+                    disabled="@(todoItems.Count == 0)">
+                Clear All
+            </button>
+        </div>
+
+        @if (todoItems.Count == 0)
+        {
+            <div class="blank-note">
+                <p>No tasks added yet.</p>
+                <small>Your new tasks will appear here.</small>
+            </div>
+        }
+        else
+        {
+            <ol class="items">
+                @foreach (var item in todoItems)
+                {
+                    <li>
+                        <span class="line-text">@item</span>
+                    </li>
+                }
+            </ol>
+
+            <p class="total">@todoItems.Count @(todoItems.Count == 1 ? "task" : "tasks") on your list</p>
+        }
+    </div>
+</section>
+
+@code {
+    private string taskToAdd = string.Empty;
+    private readonly List<string> todoItems = new();
+
+    private void SaveTask()
+    {
+        if (string.IsNullOrWhiteSpace(taskToAdd))
+        {
+            return;
+        }
+
+        todoItems.Add(taskToAdd.Trim());
+        taskToAdd = string.Empty;
+    }
+
+    private void RemoveEverything()
+    {
+        todoItems.Clear();
+    }
+}

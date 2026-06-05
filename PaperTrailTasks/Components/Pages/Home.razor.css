@@ -1,0 +1,29 @@
+.intro {
+    margin-bottom: 31px;
+}
+
+.label {
+    color: #ad753e;
+    font-size: .73rem;
+    font-weight: bold;
+    letter-spacing: .2em;
+    margin: 0 0 15px;
+}
+
+h1 {
+    color: #28372f;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.45rem, 5vw, 3.8rem);
+    font-weight: normal;
+    letter-spacing: -.06em;
+    line-height: 1.02;
+    margin: 0 0 16px;
+}
+
+.description {
+    color: #746b5c;
+    font-size: 1rem;
+    line-height: 1.65;
+    margin: 0;
+    max-width: 450px;
+}

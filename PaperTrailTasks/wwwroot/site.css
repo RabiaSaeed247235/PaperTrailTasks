@@ -1,0 +1,43 @@
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    background: #f7f2e7;
+    background-image: radial-gradient(#e8ddc9 0.75px, transparent 0.75px);
+    background-size: 25px 25px;
+    color: #28372f;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+button, input {
+    font: inherit;
+}
+
+.error-card {
+    background: #fffdf8;
+    border: 1px solid #e9deca;
+    border-radius: 18px;
+    margin-top: 60px;
+    padding: 32px;
+    text-align: center;
+}
+
+.error-card h1 {
+    font-family: Georgia, serif;
+    margin-top: 0;
+}
+
+.error-card p {
+    color: #746b5c;
+}
+
+.error-card a {
+    color: #2f6851;
+    font-weight: bold;
+}
